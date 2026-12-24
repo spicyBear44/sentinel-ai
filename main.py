@@ -43,4 +43,19 @@ def generate_summary(incidents):
     return summary
 
 
-print(generate_summary(incidents))
+def create_incident(incident_list, location="unknown", severity="unknown", description="unknown"):
+    new_id = max((item.get("id", 0) for item in incident_list), default=0) +1
+    new_incident = {
+        "id":new_id,
+        "location": location,
+        "severity":severity,
+        "description":description,
+        "status":"open"
+    }
+    incident_list.append(new_incident)
+    return new_incident
+
+
+
+
+
